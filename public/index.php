@@ -24,15 +24,16 @@ Flight::route('GET /', function () {
 
 Flight::route('POST /reserver', function () {
     $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
-    $client = $donnees['client'] ?? '';              // '' si le champ est absent
+    $client = trim($donnees['client'] ?? '');           // '' si le champ est absent
     $couverts = $donnees['couverts'] ?? '';
-    $menu = $donnees['couverts'] ?? '';
+    $menu = $donnees['menu'] ?? '';
 
     $pdo = Database::connexion();
 
 
     $requete = $pdo->prepare('SELECT 1 FROM menus WHERE code = :menu');
     $requete->execute([':menu' => $menu]);
+
     $menuExiste = $requete->fetchColumn() !== false;
 
     $nomValide = mb_strlen($client, 'UTF-8') >= 1 && mb_strlen($client, 'UTF-8') <= 40;
