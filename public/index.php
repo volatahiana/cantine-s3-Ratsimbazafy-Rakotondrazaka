@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 
+
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
 // Page d'accueil : formulaire de réservation et liste des réservations.
@@ -58,6 +59,67 @@ Flight::route('POST /reserver', function () {
                 'SELECT code, libelle, prix FROM menus ORDER BY prix'
             )->fetchAll(),
             'message' => 'R1 : nom, couverts ou menu invalide.',
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
+        ]);
+        return;
+    }
+
+    $dateDebutTexte = (string) ($donnees['date_debut'] ?? '');
+    $dateFinTexte = (string) ($donnees['date_fin'] ?? '');
+    echo $dateDebutTexte;
+    echo $dateFinTexte;
+
+    $convertDate = static function (string $texte): ?DateTimeImmutable {
+        $date = DateTimeImmutable::createFromFormat('!Y-m-d', $texte);
+
+        if ($date === false) {
+            return null;
+        }
+
+        $erreurs = DateTimeImmutable::getLastErrors();
+
+        if ($erreurs !== false) {
+            if ($erreurs['warning_count'] > 0 || $erreurs['error_count'] > 0) {
+                return null;
+            }
+        }
+
+        if ($date->format('Y-m-d') !== $texte) {
+            return null;
+        }
+
+        return $date;
+    };
+
+    $dateDebut = $convertDate($dateDebutTexte);
+    $dateFin = $convertDate($dateFinTexte);
+    $erreur = false;
+
+    if ($dateDebut === null || $dateFin === null) {
+        $erreur = true;
+    } else {
+        if ($dateFin < $dateDebut) {
+            $erreur = true;
+        } else {
+            $duree = $dateDebut->diff($dateFin)->days + 1;
+
+            if ($duree > 5) {
+                $erreur = true;
+            }
+        }
+    }
+
+    if ($erreur) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query(
+                'SELECT * FROM reservations ORDER BY date_debut, id'
+            )->fetchAll(),
+            'menus' => $pdo->query(
+                'SELECT code, libelle, prix FROM menus ORDER BY prix'
+            )->fetchAll(),
+            'message' => 'R2 : dates invalides ou durée supérieure à 5 jours.',
             'type' => 'erreur',
             'saisie' => $donnees,
             'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
