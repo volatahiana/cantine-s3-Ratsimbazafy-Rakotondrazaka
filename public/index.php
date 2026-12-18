@@ -68,8 +68,6 @@ Flight::route('POST /reserver', function () {
 
     $dateDebutTexte = (string) ($donnees['date_debut'] ?? '');
     $dateFinTexte = (string) ($donnees['date_fin'] ?? '');
-    echo $dateDebutTexte;
-    echo $dateFinTexte;
 
     $convertDate = static function (string $texte): ?DateTimeImmutable {
         $date = DateTimeImmutable::createFromFormat('!Y-m-d', $texte);
@@ -199,16 +197,32 @@ Flight::route('POST /reserver', function () {
         ]);
         return;
     }
-
-
-
-
-
-
-    // ... contrôles, enregistrement ...
+    $inserer = $pdo->prepare(
+        "INSERT INTO reservations
+            (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
+         VALUES
+            (:client, :menu, :couverts, :date_debut, :date_fin, 0, 'confirmee', :date_reservation)"
+    );
+    $inserer->execute([
+        ':client' => $client,
+        ':menu' => $menu,
+        ':couverts' => $nbCouverts,
+        ':date_debut' => $dateDebutTexte,
+        ':date_fin' => $dateFinTexte,
+        ':date_reservation' => $dateJourTexte,
+    ]);
 
     Flight::render('accueil', [
-        // mêmes clés que dans la route GET / : reservations, menus, message, type, saisie, dateJour
+        'reservations' => $pdo->query(
+            'SELECT * FROM reservations ORDER BY date_debut, id'
+        )->fetchAll(),
+        'menus' => $pdo->query(
+            'SELECT code, libelle, prix FROM menus ORDER BY prix'
+        )->fetchAll(),
+        'message' => 'Réservation confirmée.',
+        'type' => 'succes',
+        'saisie' => [],
+        'dateJour' => $dateJourTexte,
     ]);
 });
 

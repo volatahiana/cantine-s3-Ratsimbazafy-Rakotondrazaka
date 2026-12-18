@@ -1,34 +1,38 @@
-# Journal de travail : ETU1042
+# Journal de travail : ETU4876
 
-> **Exemple fictif**, rempli pour montrer le niveau attendu. Les noms, les numéros et les hash sont inventés.
+> Les tâches et hashes ci-dessous sont relevés dans l'historique Git. Les tests de la suite N1 ont été exécutés avec l'assistant sur le worktree actuel, qui contient une correction non commitée du chemin de succès. Rejouer les cas soi-même avant la remise.
 
-- **Nom et prénom** : Rakontondrazaka Volatahiana
+- **Nom et prénom** : À compléter
 - **Numéro d'étudiant** : ETU4876
-- **Rôle dans le binôme** : A
-- **Dépôt** : https://github.com/volatahiana/cantine-s3-Ratsimbazafy-Rakotondrazaka.git
-- **Binôme** : Ratsimbazafy Itiona (ETU4706)
+- **Rôle dans le binôme** : A (à confirmer)
+- **Dépôt** : https://github.com/volatahiana/cantine-s3-Ratsimbazafy-Rakotondrazaka
+- **Binôme** : ETU4706 (nom complet à confirmer)
 
 ## Journal des tâches
 
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
-| 2026-12-21 13:35 | Dépôt public créé, premier commit « Projet de départ » | 3e7a1b0 | Page d'accueil affichée | Miora a cloné le dépôt et lancé la page : elle voit la même liste de 10 réservations |
-| 2026-12-21 14:05 | T1 : route `POST /reserver`, enregistrement avec montant 0, message de succès ou d'erreur | 9c41f2d | N1-09, N1-17 (la réservation acceptée apparaît dans la liste) | Relu par Miora : elle a vu que j'avais mis `date('Y-m-d')` pour la date du jour. Remplacé par le champ `date_jour` du formulaire. |
-| 2026-12-21 14:20 | T2 : R1 (nom, couverts, menu) et R2 (dates, durée) | b82d7e5 | N1-01 à N1-08, N1-10, N1-12, N1-13, N1-14 | Relu par Miora, qui a testé N1-11 : `2026-02-30` était accepté. À corriger. |
-| 2026-12-21 14:38 | T2 (correction) : date inexistante refusée | d1e84c6 | N1-11 | Miora a refait N1-11 et N1-10 : refusés avec R2 |
-| 2026-12-21 14:42 | T4 : jeux d'essai du niveau 1 sur le code de Miora (R3 et R4) | 5a0c9e7 | N1-15 à N1-24 : tout réussi sauf N1-22 (refusé à tort) | J'ai expliqué le problème à Miora : les réservations annulées étaient comptées. Elle a corrigé en 71d3e8a (voir son journal). |
-| 2026-12-21 14:50 | Journal du niveau 1 et étiquette `niveau-1` | e2c58a4 | N1-01 à N1-24 : les 24 cas réussis après correction | Étiquette posée sur ce commit et poussée |
-| 2026-12-21 15:10 | T6 : route `POST /annuler/@id` et R8 (trois paliers, statut, refus) | 6d9e0b2 | N2-10 à N2-16, N2-18, N2-19 | Relu par Miora : elle a testé N2-17 (réservation déjà commencée) : l'annulation était acceptée. |
-| 2026-12-21 15:45 | T6 (correction) : écart négatif refusé avec R8 | 0f2b6c8 | N2-17 | Miora a relancé les 10 cas d'annulation : tous OK |
-| 2026-12-21 15:50 | T7 : jeux d'essai du niveau 2 sur le code de Miora (R5 à R7) | 4b7e913 | N2-01 à N2-09 : tout réussi après sa correction de l'arrondi | Voir le journal de Miora pour la correction a47c3e9 |
-| 2026-12-21 16:05 | T8 : journaux, réponses dans `NOTES.md`, étiquette `niveau-2` | f09a7d6 | Les 43 cas relus une dernière fois | Dépôt vérifié en navigation privée avec Miora : étiquettes et dossier `journal/` visibles |
+| 2026-12-18 | Initialisation : commit du projet de départ | `02755c4` | Mise en route à confirmer | À compléter par le binôme |
+| 2026-12-18 | R1 : premières validations de la réservation | `285cbb8` | N1-01 à N1-09 : conformes sur le worktree actuel | À compléter par le binôme |
+| 2026-12-18 | R1 : modification/correction | `992ec72` | N1-01 à N1-09 : conformes sur le worktree actuel | À compléter par le binôme |
+| 2026-12-18 | R2 : validation des dates et de la durée | `8298922` | N1-10 à N1-14 : conformes sur le worktree actuel | À compléter par le binôme |
+| 2026-12-18 | R3 : délai minimal de préparation | `1124f6b` | N1-15 à N1-17 : conformes sur le worktree actuel | À compléter par le binôme |
+| 2026-12-18 | R4 : disponibilité quotidienne | `b810db9` (local, non poussé) | N1-18 à N1-24 : conformes sur le worktree actuel | À compléter par le binôme |
+| 2026-12-18 | Correction du chemin de succès : insertion avec montant 0 et rendu de confirmation | À committer | N1-01 à N1-24 : 24/24 conformes en copie isolée | Relecture croisée à faire |
+
+## Vérification des jeux d'essai
+
+- **N1-01 à N1-24** : 24/24 résultats conformes sur une copie isolée de la base de démonstration. Les réservations acceptées sont enregistrées avec `montant = 0`; les refusées ne sont pas insérées.
+- Les tests ci-dessus ont été exécutés par l'assistant le 2026-12-18 sur le worktree courant. Le correctif du chemin de succès n'a pas encore de hash; les hashes R1 à R4 ci-dessus ne représentent donc pas exactement cette version testée.
 
 ## Difficultés rencontrées
 
-- **Date du jour.** J'avais écrit `date('Y-m-d')` et mes cas du 2 mars donnaient des résultats faux le jour de la séance. Cause : l'horloge du serveur n'est pas la date des jeux d'essai. Solution : lire `date_jour` dans le formulaire.
-- **Date inexistante.** `DateTime::createFromFormat` accepte `2026-02-30` et la transforme en 2 mars. Solution : reformater la date obtenue et la comparer au texte saisi.
-- **Annulation d'une réservation commencée.** J'avais oublié le cas d'un écart négatif. Le cas N2-17 de Miora l'a révélé.
+Lors des premiers essais, les demandes valides finissaient en erreur HTTP 500 parce que le chemin de succès ne faisait ni insertion ni rendu complet. La route a ensuite été complétée avec une requête préparée et le rendu de confirmation.
 
 ## Apprentissages
 
-Un jeu d'essai de limite (le 30 février, l'écart négatif) trouve des erreurs qu'un cas « normal » ne montre jamais. J'ai aussi compris pourquoi on garde la ligne annulée : le montant d'origine et la date d'annulation restent disponibles.
+À reformuler avec tes propres mots avant la remise : R2 contrôle l'existence et la durée inclusive des dates; R3 compare le début à la date du jour fournie; R4 additionne, pour chaque jour, les couverts des seules réservations confirmées.
+
+## État de publication
+
+Au moment de la vérification, `b810db9` et le commit de fusion local `c262f7d` n'étaient pas poussés sur GitHub. Le correctif du chemin de succès et ce journal sont également non commités. Le dépôt distant contient le commit R4 de ETU4706 (`c4158f6`).
