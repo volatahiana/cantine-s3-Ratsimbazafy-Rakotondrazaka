@@ -22,6 +22,65 @@ Flight::route('GET /', function () {
     ]);
 });
 
+Flight::route('POST /reserver', function () {
+    $donnees = Flight::request()->data->getData();   // tableau : nom du champ => valeur
+    $client = $donnees['client'] ?? '';              // '' si le champ est absent
+    $couverts = $donnees['couverts'] ?? '';
+    $menu = $donnees['couverts'] ?? '';
+
+    $pdo = Database::connexion();
+
+
+    $requete = $pdo->prepare('SELECT 1 FROM menus WHERE code = :menu');
+    $requete->execute([':menu' => $menu]);
+    $menuExiste = $requete->fetchColumn() !== false;
+
+    $nomValide = mb_strlen($client, 'UTF-8') >= 1 && mb_strlen($client, 'UTF-8') <= 40;
+
+
+    $couvertsValides = false;
+    $nbCouverts = filter_var($couverts, FILTER_VALIDATE_INT);
+    if ($nbCouverts !== false) {
+        if ($nbCouverts >= 1) {
+            if ($nbCouverts <= 50) {
+                $couvertsValides = true;
+            }
+        }
+    }
+
+    if (!$nomValide || !$couvertsValides || !$menuExiste) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query(
+                'SELECT * FROM reservations ORDER BY date_debut, id'
+            )->fetchAll(),
+            'menus' => $pdo->query(
+                'SELECT code, libelle, prix FROM menus ORDER BY prix'
+            )->fetchAll(),
+            'message' => 'R1 : nom, couverts ou menu invalide.',
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
+        ]);
+        return;
+    }
+
+
+
+
+
+
+    // ... contrôles, enregistrement ...
+
+    Flight::render('accueil', [
+        // mêmes clés que dans la route GET / : reservations, menus, message, type, saisie, dateJour
+    ]);
+});
+
+Flight::route('POST /annuler/@id', function (string $id) {
+    // $id vient de l'adresse : /annuler/6 donne '6'
+});
+
+
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).
 
 Flight::start();
