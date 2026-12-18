@@ -158,6 +158,52 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $requeteCapacite = $pdo->prepare(
+    "SELECT COALESCE(SUM(couverts), 0)
+     FROM reservations
+     WHERE statut = 'confirmee'
+       AND date_debut <= ?
+       AND date_fin >= ?"
+);
+
+$erreurR4 = null;
+
+for (
+    $jour = $dateDebut;
+    $jour <= $dateFin;
+    $jour = $jour->modify('+1 day')
+) {
+    $jourTexte = $jour->format('Y-m-d');
+
+    // La réservation existante doit inclure le jour vérifié.
+    $requeteCapacite->execute([$jourTexte, $jourTexte]);
+    $couvertsDejaReserves = (int) $requeteCapacite->fetchColumn();
+
+    // 120 est accepté; on refuse seulement si le total dépasse 120.
+    if ($couvertsDejaReserves + $nbCouverts > 120) {
+        $erreurR4 = 'R4 : la capacité de 120 couverts serait dépassée le '
+            . $jourTexte . '.';
+        break;
+    }
+}
+
+if ($erreurR4 !== null) {
+    Flight::render('accueil', [
+        'reservations' => $pdo->query(
+            'SELECT * FROM reservations ORDER BY date_debut, id'
+        )->fetchAll(),
+        'menus' => $pdo->query(
+            'SELECT code, libelle, prix FROM menus ORDER BY prix'
+        )->fetchAll(),
+        'message' => $erreurR4,
+        'type' => 'erreur',
+        'saisie' => $donnees,
+        'dateJour' => $dateJourTexte,
+    ]);
+    return;
+}
+
+
 
 
 
