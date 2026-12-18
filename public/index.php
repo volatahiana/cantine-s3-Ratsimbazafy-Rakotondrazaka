@@ -95,23 +95,23 @@ Flight::route('POST /reserver', function () {
 
     $dateDebut = $convertDate($dateDebutTexte);
     $dateFin = $convertDate($dateFinTexte);
-    $erreur = false;
+    $erreurR2 = false;
 
     if ($dateDebut === null || $dateFin === null) {
-        $erreur = true;
+        $erreurR2 = true;
     } else {
         if ($dateFin < $dateDebut) {
-            $erreur = true;
+            $erreurR2 = true;
         } else {
             $duree = $dateDebut->diff($dateFin)->days + 1;
 
             if ($duree > 5) {
-                $erreur = true;
+                $erreurR2 = true;
             }
         }
     }
 
-    if ($erreur) {
+    if ($erreurR2) {
         Flight::render('accueil', [
             'reservations' => $pdo->query(
                 'SELECT * FROM reservations ORDER BY date_debut, id'
@@ -120,6 +120,37 @@ Flight::route('POST /reserver', function () {
                 'SELECT code, libelle, prix FROM menus ORDER BY prix'
             )->fetchAll(),
             'message' => 'R2 : dates invalides ou durée supérieure à 5 jours.',
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
+        ]);
+        return;
+    }
+
+
+    $dateJourTexte = (string) ($donnees['date_jour'] ?? '');
+    $dateJour = $convertDate($dateJourTexte);
+    $erreurR3 = false;
+
+    if ($dateJour === null) {
+        $erreurR3 = true;
+    } else {
+        $dateMinimum = $dateJour->modify('+2 days');
+
+        if ($dateDebut < $dateMinimum) {
+            $erreurR3 = true;
+        }
+    }
+
+    if ($erreurR3) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query(
+                'SELECT * FROM reservations ORDER BY date_debut, id'
+            )->fetchAll(),
+            'menus' => $pdo->query(
+                'SELECT code, libelle, prix FROM menus ORDER BY prix'
+            )->fetchAll(),
+             'message' => 'R3 : le premier jour doit être au moins deux jours après la date du jour.',
             'type' => 'erreur',
             'saisie' => $donnees,
             'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
