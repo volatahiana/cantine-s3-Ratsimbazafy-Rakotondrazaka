@@ -2,11 +2,11 @@
 
 > **Exemple fictif**, rempli pour montrer le niveau attendu. Les noms, les numéros et les hash sont inventés.
 
-- **Nom et prénom** : Rakotoarisoa Tahina
-- **Numéro d'étudiant** : ETU1042
+- **Nom et prénom** : Rakontondrazaka Volatahiana
+- **Numéro d'étudiant** : ETU4876
 - **Rôle dans le binôme** : A
-- **Dépôt** : https://github.com/tahina-r/cantine-s3-rakotoarisoa-andrianaivo
-- **Binôme** : Andrianaivo Miora (ETU1057)
+- **Dépôt** : https://github.com/volatahiana/cantine-s3-Ratsimbazafy-Rakotondrazaka.git
+- **Binôme** : Ratsimbazafy Itiona (ETU4706)
 
 ## Journal des tâches
 
