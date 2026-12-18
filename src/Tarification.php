@@ -21,6 +21,11 @@ final class Tarification
             $montant += intdiv($montant * 10, 100);
         }
 
+        // R6 : remise de 10 % si la commande contient au moins 100 repas.
+                if ($repas >= 100) {
+            $montant -= intdiv($montant * 10, 100);
+        }
         return $montant;
+
     }
 }
