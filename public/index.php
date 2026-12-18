@@ -202,6 +202,9 @@ Flight::route('POST /reserver', function () {
 
 
 
+
+
+
     // ... contrôles, enregistrement ...
 
     Flight::render('accueil', [
