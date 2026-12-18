@@ -150,7 +150,7 @@ Flight::route('POST /reserver', function () {
             'menus' => $pdo->query(
                 'SELECT code, libelle, prix FROM menus ORDER BY prix'
             )->fetchAll(),
-             'message' => 'R3 : le premier jour doit être au moins deux jours après la date du jour.',
+            'message' => 'R3 : le premier doit être au moins deux jours après la date du jour.',
             'type' => 'erreur',
             'saisie' => $donnees,
             'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
@@ -158,8 +158,47 @@ Flight::route('POST /reserver', function () {
         return;
     }
 
+    $requeteR4 = $pdo->prepare(
+        "SELECT COALESCE(SUM(couverts), 0)
+     FROM reservations
+     WHERE statut = 'confirmee'
+       AND date_debut <= :jour
+       AND date_fin >= :jour"
+    );
 
+    $capaciteDepassee = false;
+    $jour = $dateDebut;
 
+    while ($jour <= $dateFin) {
+        $requeteR4->execute([
+            ':jour' => $jour->format('Y-m-d'),
+        ]);
+
+        $couvertsDejaReserves = (int) $requeteR4->fetchColumn();
+
+        if ($couvertsDejaReserves + $nbCouverts > 120) {
+            $capaciteDepassee = true;
+            break;
+        }
+
+        $jour = $jour->modify('+1 day');
+    }
+
+    if ($capaciteDepassee) {
+        Flight::render('accueil', [
+            'reservations' => $pdo->query(
+                'SELECT * FROM reservations ORDER BY date_debut, id'
+            )->fetchAll(),
+            'menus' => $pdo->query(
+                'SELECT code, libelle, prix FROM menus ORDER BY prix'
+            )->fetchAll(),
+            'message' => 'R4 : la capacité de 120 couverts par jour serait dépassée.',
+            'type' => 'erreur',
+            'saisie' => $donnees,
+            'dateJour' => $donnees['date_jour'] ?? '2026-03-02',
+        ]);
+        return;
+    }
 
 
 
