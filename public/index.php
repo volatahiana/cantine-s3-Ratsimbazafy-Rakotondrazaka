@@ -69,7 +69,6 @@ Flight::route('POST /reserver', function () {
     $dateDebutTexte = (string) ($donnees['date_debut'] ?? '');
     $dateFinTexte = (string) ($donnees['date_fin'] ?? '');
 
-
     $convertDate = static function (string $texte): ?DateTimeImmutable {
         $date = DateTimeImmutable::createFromFormat('!Y-m-d', $texte);
 
