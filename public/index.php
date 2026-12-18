@@ -32,11 +32,13 @@ Flight::route('POST /reserver', function () {
     $pdo = Database::connexion();
 
 
-    $requete = $pdo->prepare('SELECT 1 FROM menus WHERE code = :menu');
-    $requete->execute([':menu' => $menu]);
+$requete = $pdo->prepare(
+    'SELECT prix FROM menus WHERE code = :menu'
+);
+$requete->execute([':menu' => $menu]);
 
-    $menuExiste = $requete->fetchColumn() !== false;
-
+$menuRow = $requete->fetch();
+$menuExiste = $menuRow !== false;
     $nomValide = mb_strlen($client, 'UTF-8') >= 1 && mb_strlen($client, 'UTF-8') <= 40;
 
 
